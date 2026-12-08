@@ -1,0 +1,3 @@
+﻿param([string]$Pat,[int]$Max=90,[int]$W=170,[string]$Only='.')
+$t=[IO.File]::ReadAllLines('C:\Users\sean\Projects\dow4-access\analysis\types.txt')
+for($i=0;$i -lt $t.Length;$i++){ if($t[$i] -match $Pat){ "--- $($i+1) "+$t[$i].Substring(0,[Math]::Min(170,$t[$i].Length)); $j=$i+1; $n=0; while($j -lt $t.Length -and $t[$j].StartsWith('  ') -and $n -lt $Max){ if($t[$j] -notmatch '\.cctor|add_|remove_|b__| set_|k__Backing' -and $t[$j] -match $Only){ $x=($t[$j].Trim() -replace 'KingArt\.BattleLib\.','KB.' -replace 'System\.Collections\.Generic\.','' -replace 'System\.','' -replace 'KingArt\.','K.' -replace 'Assets\.Code\.','AC.' -replace 'UnityEngine\.','U.' -replace '^virtual ','v '); $x.Substring(0,[Math]::Min($W,$x.Length)); $n++ }; $j++ } } }
